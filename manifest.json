@@ -1,15 +1,15 @@
 {
-  "name": "Mon Application PWA",
-  "short_name": "MonApp",
-  "description": "Une application PWA de démonstration.",
-  "start_url": ".", // Ou "." si index.html est à la racine
-  "display": "standalone", // Comportement type application
+  "name": "Organisateur Musicien",
+  "short_name": "Musicien",
+  "description": "PWA pour gérer ses pratiques, répertoire et notes.",
+  "start_url": ".",
+  "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000", // Couleur de la barre d'outils du navigateur
+  "theme_color": "#000000",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icons/icon-72x72.png", // Chemin vers vos icônes
+      "src": "icons/icon-72x72.png",
       "sizes": "72x72",
       "type": "image/png"
     },
@@ -37,7 +37,7 @@
       "src": "icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable" // Important pour les icônes adaptatives Android
+      "purpose": "any maskable"
     },
     {
       "src": "icons/icon-384x384.png",

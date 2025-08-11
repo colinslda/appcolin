@@ -24,6 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const signupPage = document.getElementById('signup-page');
     const mainPage = document.getElementById('main-page');
     const profilePage = document.getElementById('profile-page');
+    const practicePage = document.getElementById('practice-page');
+    const repertoirePage = document.getElementById('repertoire-page');
+    const notesPage = document.getElementById('notes-page');
 
     const loginForm = document.getElementById('login-form');
     const signupForm = document.getElementById('signup-form');
@@ -37,6 +40,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const featureBtn1 = document.getElementById('feature-btn-1');
     const featureBtn2 = document.getElementById('feature-btn-2');
     const featureBtn3 = document.getElementById('feature-btn-3');
+
+    const backToMainPractice = document.getElementById('back-to-main-practice');
+    const backToMainRepertoire = document.getElementById('back-to-main-repertoire');
+    const backToMainNotes = document.getElementById('back-to-main-notes');
+
+    const practiceForm = document.getElementById('practice-form');
+    const practiceList = document.getElementById('practice-list');
+    const repertoireForm = document.getElementById('repertoire-form');
+    const repertoireList = document.getElementById('repertoire-list');
+    const notesInput = document.getElementById('notes-input');
+    const saveNotesBtn = document.getElementById('save-notes');
 
     const profileEmailDisplay = document.getElementById('profile-email-display');
 
@@ -222,10 +236,90 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Clics sur les boutons de fonctionnalités (placeholder)
-    featureBtn1.addEventListener('click', () => alert('Fonctionnalité 1 cliquée ! (Nécessite logique métier)'));
-    featureBtn2.addEventListener('click', () => alert('Fonctionnalité 2 cliquée ! (Nécessite logique métier)'));
-    featureBtn3.addEventListener('click', () => alert('Fonctionnalité 3 cliquée ! (Nécessite logique métier)'));
+    // Navigation vers les fonctionnalités
+    featureBtn1.addEventListener('click', () => showPage('practice-page'));
+    featureBtn2.addEventListener('click', () => showPage('repertoire-page'));
+    featureBtn3.addEventListener('click', () => showPage('notes-page'));
+
+    backToMainPractice.addEventListener('click', () => showPage('main-page'));
+    backToMainRepertoire.addEventListener('click', () => showPage('main-page'));
+    backToMainNotes.addEventListener('click', () => showPage('main-page'));
+
+    // --- Données locales ---
+    let practices = JSON.parse(localStorage.getItem('practices') || '[]');
+    let repertoire = JSON.parse(localStorage.getItem('repertoire') || '[]');
+
+    function savePractices() {
+        localStorage.setItem('practices', JSON.stringify(practices));
+    }
+
+    function renderPractices() {
+        practiceList.innerHTML = '';
+        practices.forEach((p, index) => {
+            const li = document.createElement('li');
+            li.textContent = `${p.title} - ${new Date(p.date).toLocaleString('fr-FR')}`;
+            const del = document.createElement('button');
+            del.textContent = '✕';
+            del.addEventListener('click', () => {
+                practices.splice(index, 1);
+                savePractices();
+                renderPractices();
+            });
+            li.appendChild(del);
+            practiceList.appendChild(li);
+        });
+    }
+
+    practiceForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('practice-title').value;
+        const date = document.getElementById('practice-date').value;
+        practices.push({ title, date });
+        savePractices();
+        renderPractices();
+        practiceForm.reset();
+    });
+
+    function saveRepertoire() {
+        localStorage.setItem('repertoire', JSON.stringify(repertoire));
+    }
+
+    function renderRepertoire() {
+        repertoireList.innerHTML = '';
+        repertoire.forEach((s, index) => {
+            const li = document.createElement('li');
+            li.textContent = s.composer ? `${s.title} (${s.composer})` : s.title;
+            const del = document.createElement('button');
+            del.textContent = '✕';
+            del.addEventListener('click', () => {
+                repertoire.splice(index, 1);
+                saveRepertoire();
+                renderRepertoire();
+            });
+            li.appendChild(del);
+            repertoireList.appendChild(li);
+        });
+    }
+
+    repertoireForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('repertoire-title').value;
+        const composer = document.getElementById('repertoire-composer').value;
+        repertoire.push({ title, composer });
+        saveRepertoire();
+        renderRepertoire();
+        repertoireForm.reset();
+    });
+
+    saveNotesBtn.addEventListener('click', () => {
+        localStorage.setItem('notes', notesInput.value);
+        alert('Notes enregistrées');
+    });
+
+    // Initialisation des données
+    renderPractices();
+    renderRepertoire();
+    notesInput.value = localStorage.getItem('notes') || '';
 
     // --- Gestion de l'état d'authentification ---
     supabase.auth.onAuthStateChange((event, session) => {
