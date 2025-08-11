@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="MonApp">
+    <meta name="apple-mobile-web-app-title" content="Organisateur Musicien">
 
-    <title>Mon App PWA</title>
+    <title>Organisateur Musicien</title>
 
     <link rel="manifest" href="manifest.json">
 
@@ -73,20 +73,21 @@
                 <div id="profile-icon" class="profile-icon" role="button" aria-label="Accéder au profil">👤</div>
             </header>
             <div class="page-content main-content">
-                <h2 class="subtitle">Fonctionnalités</h2>
+                <h2 class="subtitle">Organisation</h2>
                 <div class="button-group">
-                    <button id="feature-btn-1" class="btn btn-feature">Fonctionnalité 1</button>
-                    <button id="feature-btn-2" class="btn btn-feature">Fonctionnalité 2</button>
-                    <button id="feature-btn-3" class="btn btn-feature">Fonctionnalité 3</button>
+                    <button id="feature-btn-1" class="btn btn-feature">Agenda de pratique</button>
+                    <button id="feature-btn-2" class="btn btn-feature">Répertoire</button>
+                    <button id="feature-btn-3" class="btn btn-feature">Notes</button>
                 </div>
             </div>
         </div>
 
         <div id="profile-page" class="page">
-             <header class="app-header">
-                 <div id="back-to-main" class="back-icon" role="button" aria-label="Retour à l'accueil">←</div>
+            <header class="app-header">
+                <div id="back-to-main" class="back-icon" role="button" aria-label="Retour à l'accueil">←</div>
                 <span class="app-title">Profil</span>
-                <div style="width: 24px;"></div> </header>
+                <div style="width: 24px;"></div>
+            </header>
             <div class="page-content">
                 <h2 class="subtitle">Informations Utilisateur</h2>
                 <p>Email : <span id="profile-email-display">non.connecte@example.com</span></p>
@@ -94,6 +95,63 @@
             </div>
         </div>
 
-    </div> <script src="script.js"></script>
+        <div id="practice-page" class="page">
+            <header class="app-header">
+                <div id="back-to-main-practice" class="back-icon" role="button" aria-label="Retour à l'accueil">←</div>
+                <span class="app-title">Agenda de pratique</span>
+                <div style="width: 24px;"></div>
+            </header>
+            <div class="page-content">
+                <form id="practice-form" class="form-group" style="width:100%; max-width:300px;">
+                    <div class="form-group">
+                        <label for="practice-title">Titre</label>
+                        <input type="text" id="practice-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="practice-date">Date</label>
+                        <input type="datetime-local" id="practice-date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+                <ul id="practice-list" class="item-list"></ul>
+            </div>
+        </div>
+
+        <div id="repertoire-page" class="page">
+            <header class="app-header">
+                <div id="back-to-main-repertoire" class="back-icon" role="button" aria-label="Retour à l'accueil">←</div>
+                <span class="app-title">Répertoire</span>
+                <div style="width: 24px;"></div>
+            </header>
+            <div class="page-content">
+                <form id="repertoire-form" class="form-group" style="width:100%; max-width:300px;">
+                    <div class="form-group">
+                        <label for="repertoire-title">Titre</label>
+                        <input type="text" id="repertoire-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="repertoire-composer">Compositeur</label>
+                        <input type="text" id="repertoire-composer">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+                <ul id="repertoire-list" class="item-list"></ul>
+            </div>
+        </div>
+
+        <div id="notes-page" class="page">
+            <header class="app-header">
+                <div id="back-to-main-notes" class="back-icon" role="button" aria-label="Retour à l'accueil">←</div>
+                <span class="app-title">Notes</span>
+                <div style="width: 24px;"></div>
+            </header>
+            <div class="page-content" style="width:100%; max-width:300px;">
+                <textarea id="notes-input" rows="10" style="width:100%;"></textarea>
+                <button id="save-notes" class="btn btn-primary" style="margin-top:15px;">Enregistrer</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
